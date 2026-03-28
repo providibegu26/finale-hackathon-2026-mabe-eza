@@ -36,3 +36,230 @@
     transform: rotate(360deg);
   }
 }
+
+/* --- Shell principal : scroll vertical (accueil = tout le contenu défilable) --- */
+.main-shell {
+  overflow-y: auto;
+}
+
+.main-shell--home {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* --- Dashboard home layout (structure uniquement) --- */
+
+.dashboard-home {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.dashboard-home__kpi {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.dashboard-home__ai {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+/* 6 KPI : 2 lignes × 3 colonnes */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+@media (max-width: 720px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-home__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Accueil : le tableau prend sa hauteur naturelle ; le scroll est sur <main> */
+.dashboard-home .table-container {
+  flex: 0 1 auto;
+  overflow: visible;
+}
+
+.dashboard-home .table-container .table-wrapper {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.risk-insights-panel {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+.risk-insights-panel__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.risk-insights-panel__pie-wrap {
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.risk-insights-panel__histogram-wrap {
+  flex-shrink: 0;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 16px;
+}
+
+/* Table card : zone tbody scrollable en vertical (et horizontal si besoin) */
+.table-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  padding: 16px;
+  gap: 12px;
+  overflow: hidden;
+}
+
+/* flex-basis: 0 → la zone peut rétrécir sous la hauteur du tableau et activer overflow-y */
+.table-container .table-wrapper {
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Tableau compact : colonnes bornées, scroll horizontal interne si besoin */
+.table-container .dashboard-transactions-table {
+  width: 100%;
+  min-width: 920px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.table-container .dashboard-transactions-table thead th,
+.table-container .dashboard-transactions-table tbody td {
+  padding: 12px 10px;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.table-container .dashboard-transactions-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #fff1e0;
+  box-shadow: 0 1px 0 #e0e0e0;
+}
+
+.table-container .dashboard-transactions-table tbody tr:hover {
+  background-color: #fff1e0;
+}
+
+.table-container .dashboard-transactions-table .tx-cell-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-container .dashboard-transactions-table col.tx-col-client {
+  width: 180px;
+}
+
+.table-container .dashboard-transactions-table col.tx-col-amount {
+  width: 100px;
+}
+
+.table-container .dashboard-transactions-table col.tx-col-type {
+  width: 88px;
+}
+
+.table-container .dashboard-transactions-table col.tx-col-status {
+  width: 84px;
+}
+
+.table-container .dashboard-transactions-table col.tx-col-score {
+  width: 120px;
+}
+
+.table-container .dashboard-transactions-table col.tx-col-reasons {
+  width: 220px;
+}
+
+.table-container .dashboard-transactions-table col.tx-col-time {
+  width: 130px;
+}
+
+.table-container .dashboard-transactions-table .tx-align-right {
+  text-align: right;
+}
+
+.table-container .dashboard-transactions-table .tx-align-center {
+  text-align: center;
+}
+
+.table-container .dashboard-transactions-table .tx-align-left {
+  text-align: left;
+}
